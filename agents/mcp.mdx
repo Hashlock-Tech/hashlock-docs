@@ -106,7 +106,7 @@ Marked ✱: only with a key you created yourself, not through OAuth.
 
 Run the npm package (Node.js 20 or newer) with your own keys — use a dedicated key with only the funds you intend to trade. It logs in by itself (nonce → sign → session) and can fund and claim on chain with those keys.
 
-It settles only the assets pinned in its release, not every asset `list_assets` lists. In 1.16.0 on mainnet: ETH, USDC, USDT and WBTC on Ethereum; ETH, USDC and USDT on Base; ETH and USDG on Robinhood Chain; TRX and USDT on TRON; SOL, USDC and USDT on Solana; BTC. A [listed token](/guides/token-listing) is never pinned. The server checks an asset only when it funds, claims or releases your secret, so check both assets of a deal before you agree it: as the initiator you could fund your leg, then be refused the claim and the secret, and be left to refund your leg after its timelock. A deal in any other asset settles in the web app or from the API's settlement builders, trusting Hashlock's API for each transaction.
+It agrees only what it can settle (from 1.17.0): each chain's native coin, the curated tokens pinned in its release ([`src/pinned.ts`](https://github.com/Hashlock-Tech/hashlock-mcp/blob/v1.17.0/src/pinned.ts), per network), and on an EVM chain or Solana a token whose contract you name as you agree — `create_rfq` with `"<contract>@<chain>"`, `respond_to_rfq` with `contracts: ["<contract>@<chain>"]`. That is how a [listed token](/guides/token-listing) settles here. The server reads the named token's decimals on chain, refuses it if they differ from the registry's, and settles it at that contract. Name only a contract you know without Hashlock (the token you launched, or one you checked on the chain): a contract copied from the registry checks nothing. Do not name a token that takes a fee on transfer: its escrow holds less than agreed, the server refuses it, and the deal can only refund. Any other asset it refuses before your request or quote reaches Hashlock; a deal in one settles in the web app or from the API's settlement builders, trusting Hashlock's API for each transaction.
 
 ```json
 {
@@ -146,7 +146,7 @@ The MCP server runs on your machine and sends your fund, claim and refund transa
 | Env var | What it sets | Default |
 |---|---|---|
 | `HASHLOCK_EVM_RPC` | Ethereum RPC | a public Ethereum RPC |
-| `HASHLOCK_EVM_RPC_<CHAIN>` | RPC for another EVM chain, e.g. `HASHLOCK_EVM_RPC_BASE`, `HASHLOCK_EVM_RPC_ROBINHOOD` | none — required to settle on that chain |
+| `HASHLOCK_EVM_RPC_<CHAIN>` | RPC for another EVM chain, e.g. `HASHLOCK_EVM_RPC_BASE`, `HASHLOCK_EVM_RPC_ROBINHOOD` | none — required to trade on that chain (agreeing a deal reads it too) |
 | `HASHLOCK_TRON_HOST` | TRON node | TronGrid, the public TRON node service |
 | `HASHLOCK_TRON_API_KEY` | TronGrid API key | none — TronGrid limits requests without one |
 

@@ -8,7 +8,7 @@ Hashlock Markets trades two kinds of assets:
 - **Curated** — tokens Hashlock adds itself (`verified: true` in [`GET /v1/assets`](/api-reference/introduction)).
 - **Listed** — tokens that passed automated safety and traction checks (`verified: false`, `source` says how). Every app marks them **listed** next to their contract address. A symbol anyone can copy is not an identity: check the address before you trade.
 
-A listed token settles exactly like a curated one, through the same HTLC escrow — in the apps and from the API's settlement builders. The local [MCP server](/agents/mcp#local-over-stdio) settles only the assets pinned in its release, and a listed token is never one of them.
+A listed token settles exactly like a curated one, through the same HTLC escrow — in the apps and from the API's settlement builders. The local [MCP server](/agents/mcp#local-over-stdio) settles a listed token at the contract the agent names as it agrees (from 1.17.0).
 
 ## How a token gets listed
 
