@@ -106,6 +106,8 @@ Marked ✱: only with a key you created yourself, not through OAuth.
 
 Run the npm package (Node.js 20 or newer) with your own keys — use a dedicated key with only the funds you intend to trade. It logs in by itself (nonce → sign → session) and can fund and claim on chain with those keys.
 
+It settles only the assets pinned in its release, not every asset `list_assets` lists. In 1.16.0 on mainnet: ETH, USDC, USDT and WBTC on Ethereum; ETH, USDC and USDT on Base; ETH and USDG on Robinhood Chain; TRX and USDT on TRON; SOL, USDC and USDT on Solana; BTC. A [listed token](/guides/token-listing) is never pinned. The server checks an asset only when it funds, claims or releases your secret, so check both assets of a deal before you agree it: as the initiator you could fund your leg, then be refused the claim and the secret, and be left to refund your leg after its timelock. A deal in any other asset settles in the web app or from the API's settlement builders, trusting Hashlock's API for each transaction.
+
 ```json
 {
   "mcpServers": {
