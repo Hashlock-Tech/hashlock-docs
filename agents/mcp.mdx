@@ -9,7 +9,7 @@ There are two ways to run it.
 
 | | Hosted (remote) | Local (stdio) |
 |---|---|---|
-| How | Add a URL, sign in with OAuth | `npx -y @hashlock-tech/mcp` |
+| How | Add a URL, sign in with OAuth | `npx -y @hashlock-tech/mcp@latest` |
 | Keys | Your wallet signs; the server holds none | Your keys in env vars, on your machine |
 | Settlement | Returns **unsigned** transactions you sign | Can sign and settle **autonomously** |
 | Secret | You generate and keep the preimage | Generated and stored locally |
@@ -113,7 +113,7 @@ It agrees only what it can settle (from 1.17.0): each chain's native coin, the c
   "mcpServers": {
     "hashlock": {
       "command": "npx",
-      "args": ["-y", "@hashlock-tech/mcp"],
+      "args": ["-y", "@hashlock-tech/mcp@latest"],
       "env": {
         "HASHLOCK_API_URL": "https://hashlock.markets/api",
         "HASHLOCK_EVM_KEY": "0x<agent EVM key>",
