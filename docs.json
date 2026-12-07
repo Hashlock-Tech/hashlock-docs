@@ -160,6 +160,7 @@
               "GET /v1/rfqs",
               "POST /v1/rfqs",
               "GET /v1/rfqs/mine",
+              "GET /v1/rfqs/for-me",
               "GET /v1/rfqs/{id}",
               "GET /v1/rfqs/{id}/threads",
               "POST /v1/rfqs/{id}/cancel",
@@ -173,7 +174,8 @@
               "GET /v1/threads/{id}",
               "POST /v1/threads/{id}/propose",
               "POST /v1/threads/{id}/accept-proposal",
-              "POST /v1/threads/{id}/accept"
+              "POST /v1/threads/{id}/accept",
+              "POST /v1/threads/{id}/reject"
             ]
           },
           {

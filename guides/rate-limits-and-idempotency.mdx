@@ -24,7 +24,7 @@ Limits apply at two levels, each over a 60-second window:
 
 The server's configured default is 300 requests per window. Read `RateLimit-Limit` rather than hard-coding a number; the deployed value is what the header says.
 
-Quotes sent over the [maker feed](/guides/maker-feed) spend from the same budget as REST calls with that key.
+Quotes sent over the [maker feed](/guides/maker-feed) spend from the same budgets as REST calls: the key's and the account's.
 
 Key minting (`POST /v1/keys`) has its own limit: 20 requests per hour per client IP.
 
