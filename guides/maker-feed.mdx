@@ -71,7 +71,7 @@ Reply:
 
 `POST /v1/threads/{id}/reject` withdraws your quote before the deal is agreed. It deletes the thread, its messages and your quote, reopens the RFQ if no other negotiation remains, and sends `thread.closed` to the requester. Once the deal is agreed it is refused. The requester calls the same endpoint to decline your quote.
 
-On a direct offer to you (`forYou`), the same call declines the offer itself: the RFQ becomes `declined` for good, the thread is closed rather than deleted, and nothing reopens. To change your price there, quote again. A direct offer you have not answered has no thread yet, and the API has no call to decline it: decline it on the site, or let it expire.
+On a direct offer to you (`forYou`), the same call declines the offer itself: the RFQ becomes `declined` for good, the thread is closed rather than deleted, and nothing reopens. To change your price there, quote again. A direct offer you have not answered has no thread yet: decline it with `POST /v1/rfqs/{id}/decline` (scope `maker`), which works whether or not you answered it. The RFQ becomes `declined` for good, its sender gets `rfq.declined`, and calling it again answers the same.
 
 ## Errors
 

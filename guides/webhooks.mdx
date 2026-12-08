@@ -23,7 +23,7 @@ Other calls: `GET /v1/webhooks` (list, secret not shown), `DELETE /v1/webhooks/{
 
 ## Events
 
-Each event goes to the account it concerns. `quote.created`, `swap.*` and `secret.revealed` go to both parties. `rfq.expired` goes to the RFQ's creator. The other thread events go to the counterparty of whoever acted. When the RFQ itself closes, `thread.closed` goes to the maker of each thread that was still open; when it reopens, `thread.reopened` goes to the maker of each thread it closed.
+Each event goes to the account it concerns. `quote.created`, `swap.*` and `secret.revealed` go to both parties. `rfq.expired` and `rfq.declined` go to the RFQ's creator. The other thread events go to the counterparty of whoever acted. When the RFQ itself closes, `thread.closed` goes to the maker of each thread that was still open (when a direct offer is declined, to its sender instead); when it reopens, `thread.reopened` goes to the maker of each thread it closed.
 
 | Event | When | Payload fields |
 |---|---|---|
@@ -32,6 +32,7 @@ Each event goes to the account it concerns. `quote.created`, `swap.*` and `secre
 | `terms.accepted` | The counterparty accepted your price or the terms. Read the thread to see whether your accept is still needed. | `rfqId`, `threadId`, `amount` |
 | `message.created` | The counterparty sent a chat message. Read it with `GET /v1/threads/{id}`. | `rfqId`, `threadId` |
 | `rfq.expired` | Your RFQ expired. | `rfqId` |
+| `rfq.declined` | The trader your direct offer was for declined it; the RFQ is `declined` for good. If they had answered it, `thread.closed` comes too. | `rfqId` |
 | `thread.closed` | A negotiation of yours ended without a deal. The counterparty declined or withdrew it, or the RFQ was cancelled, expired, deleted or agreed with another maker. After a decline, a withdrawal or a deleted RFQ, the thread is gone (`404`); a declined direct offer keeps its thread, closed. | `rfqId`, `threadId` |
 | `thread.reopened` | The RFQ was reopened, and your closed negotiation with it. | `rfqId`, `threadId` |
 | `swap.agreed` | Both sides accepted; the swap exists (status `agreed`). | `swapId`, `threadId`, `status` |
