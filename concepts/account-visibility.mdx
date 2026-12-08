@@ -20,13 +20,13 @@ A public account needs a username. An account with no username is always anonymo
 
 ## Who sees it
 
-Only the accounts you negotiate with:
+On a deal, only the accounts you negotiate with:
 
 - a **taker** sees each maker on that maker's quote;
 - a **maker** sees the taker once its quote has opened a thread;
 - both keep seeing each other through the deal.
 
-The RFQ board never says who posted a request. A public account has a profile page and can be found by its username; an anonymous one has neither.
+The RFQ board never says who posted a request. A public account also has a profile page that anyone can open, with its username, picture and record, and it can be found by its username; an anonymous one has neither.
 
 Over the API, the other party is described on the thread, in `counterpartyName`, `counterpartyStats` and `counterpartyPicture` (`GET /v1/threads/{id}`, `GET /v1/rfqs/{id}/threads`). The name, the record and the picture are `null` for an anonymous account. The record is also `null` when it could not be read.
 
