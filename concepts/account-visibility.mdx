@@ -14,7 +14,7 @@ Visibility decides what the other side of a quote or a deal is shown about you. 
 | **Name** | None. The app shows "Anonymous" or your role in the deal. | Your username. |
 | **Track record** | None. | Your record over all your swaps, beside the name. |
 | **Telegram notices to the other side** | Where a notice names you: a role word, such as "The counterparty". | Where a notice names you: your username. |
-| **Picture** | The one you chose, else a plain mark. | The one you chose, else one drawn for your account. |
+| **Picture** | A plain mark, even if you chose a picture. | The one you chose, else one drawn for your account. |
 
 A public account needs a username. An account with no username is always anonymous.
 
@@ -26,9 +26,11 @@ Only the accounts you negotiate with:
 - a **maker** sees the taker once its quote has opened a thread;
 - both keep seeing each other through the deal.
 
-The RFQ board never says who posted a request. There is no profile page and no search by username.
+The RFQ board never says who posted a request. A public account has a profile page and can be found by its username; an anonymous one has neither.
 
-Over the API, the other party is described on the thread, in `counterpartyName`, `counterpartyStats` and `counterpartyPicture` (`GET /v1/threads/{id}`, `GET /v1/rfqs/{id}/threads`). The name and the record are `null` for an anonymous account. The record is also `null` when it could not be read.
+Over the API, the other party is described on the thread, in `counterpartyName`, `counterpartyStats` and `counterpartyPicture` (`GET /v1/threads/{id}`, `GET /v1/rfqs/{id}/threads`). The name, the record and the picture are `null` for an anonymous account. The record is also `null` when it could not be read.
+
+Every id of the other party in a thread, quote, message or swap (`makerId`, `takerId`, `pendingBy`, `senderId`, `initiatorUserId`, `feePayerId`) is an alias for that deal: the same value throughout one deal, a different one on the next. Your own id is never replaced, so compare these fields with your `userId` (`GET /v1/me`) to tell your side.
 
 ## The track record
 
@@ -46,12 +48,10 @@ Going public shows the record of **all** your swaps, including the ones made whi
 
 ## What anonymous does not hide
 
-Anonymous hides your name and your record. It is not a way to be untraceable to a counterparty:
+Anonymous hides your name, your record and your picture. It is not a way to be untraceable to a counterparty:
 
-- **Your account id.** A thread and a swap carry `makerId` and `takerId` for their two parties, and each chat message its `senderId`. A counterparty that meets you twice can see it is the same account — a maker that quotes two of your requests, for example. Going anonymous later does not change the id.
 - **A username you keep.** An anonymous account's username stays taken, so anyone who tries to take it learns that it exists. To free it, clear it (`"handle": null`).
 - **Your addresses.** The other side of a swap sees your settlement addresses, and the swap's transactions are public on each chain.
-- **Your picture.** A picture you chose is shown on every deal, anonymous or not.
 
 ## Username rules
 
